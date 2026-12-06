@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khusiyon Waali Mithai | खुशियों वाली मिठाई</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FFF8EC;
+      --cream-dark: #F7EAD7;
+      --card-bg: #FFFDF8;
+      --maroon: #6B0F1A;
+      --maroon-deep: #4A0810;
+      --gold: #C88A2B;
+      --gold-light: #F3D58D;
+      --text-dark: #2D1619;
+      --text-muted: #6E4B4F;
+      --whatsapp: #1E9E49;
+      --whatsapp-hover: #17823B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    /* Top Decorative Border */
+    .festive-strip {
+      height: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--maroon) 0px,
+        var(--maroon) 24px,
+        var(--gold) 24px,
+        var(--gold) 48px
+      );
+    }
+
+    /* Header & Tagline */
+    header {
+      background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-deep) 100%);
+      color: var(--cream);
+      text-align: center;
+      padding: 28px 16px 24px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .shop-name {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #FFF6E0;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .shop-name-hi {
+      display: block;
+      font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-top: 2px;
+    }
+
+    .tagline {
+      margin-top: 10px;
+      font-size: clamp(0.92rem, 2.5vw, 1.08rem);
+      color: #FCECD2;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Hero Big Photo Section */
+    .hero-photo-wrap {
+      max-width: 1120px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .hero-photo-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid var(--gold);
+      box-shadow: 0 10px 28px rgba(107, 15, 26, 0.16);
+      background-color: var(--maroon-deep);
+    }
+
+    .hero-photo-card img,
+    .hero-photo-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 440px;
+      object-fit: cover;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(74, 8, 16, 0.9);
+      color: #FFF7E4;
+      border: 1px solid var(--gold-light);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Menu Section */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 16px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+
+    .divider {
+      width: 90px;
+      height: 3px;
+      background: var(--gold);
+      margin: 10px auto 0;
+      border-radius: 4px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .mithai-card {
+      background: var(--card-bg);
+      border: 1.5px solid #E8D2B5;
+      border-top: 4px solid var(--maroon);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(107, 15, 26, 0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mithai-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(107, 15, 26, 0.13);
+    }
+
+    .mithai-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mithai-names h3 {
+      font-size: 1.12rem;
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    .mithai-names .hindi-name {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .mithai-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .price-tag {
+      background: var(--cream-dark);
+      border: 1px solid var(--gold);
+      color: var(--maroon-deep);
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .price-tag span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      background-color: var(--whatsapp);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border-radius: 10px;
+      transition: background-color 0.2s ease;
+    }
+
+    .whatsapp-btn:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .whatsapp-btn svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Info & Map Footer Section */
+    .info-section {
+      background: var(--cream-dark);
+      border-top: 3px solid var(--gold);
+      padding: 36px 16px;
+      margin-top: 12px;
+    }
+
+    .info-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 800px) {
+      .info-grid {
+        grid-template-columns: 1fr 1.25fr;
+      }
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 1.5px solid #E5C9A8;
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .info-item h3 {
+      color: var(--maroon);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .info-item p {
+      color: var(--text-dark);
+      font-size: 0.94rem;
+    }
+
+    .phone-link {
+      color: var(--maroon);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .map-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      min-height: 280px;
+      background: #EFE0CA;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-card iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      border: 0;
+      flex: 1;
+    }
+
+    .map-link-bar {
+      background: var(--maroon);
+      text-align: center;
+      padding: 10px;
+    }
+
+    .map-link-bar a {
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer {
+      background: var(--maroon-deep);
+      color: #F8E8CF;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="festive-strip"></div>
+
+  <!-- Dukaan ka Naam aur Tagline -->
+  <header>
+    <h1 class="shop-name">
+      Khusiyon Waali Mithai
+      <span class="shop-name-hi">खुशियों वाली मिठाई</span>
+    </h1>
+    <p class="tagline">
+      Shuddh deshi ghee se bani taaza mithaiyan — har khushi aur tyohaar ka asli swaad! | शुद्ध देसी घी से बनी ताज़ा मिठाइयाँ
+    </p>
+  </header>
+
+  <!-- Badi Photo (Aap apni real photo lagane ke liye neeche SVG hata kar <img> laga sakte hain) -->
+  <section class="hero-photo-wrap">
+    <div class="hero-photo-card">
+      <!-- Apni photo lagane ke liye: <img src="apni-mithai-photo.jpg" alt="Khusiyon Waali Mithai"> -->
+      <svg viewBox="0 0 1200 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Khusiyon Waali Mithai Festive Platter">
+        <defs>
+          <radialGradient id="bgGlow" cx="50%" cy="50%" r="70%">
+            <stop offset="0%" stop-color="#8F1D2C"/>
+            <stop offset="65%" stop-color="#5B0C17"/>
+            <stop offset="100%" stop-color="#38050C"/>
+          </radialGradient>
+          <linearGradient id="goldPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F7DC88"/>
+            <stop offset="50%" stop-color="#D49B38"/>
+            <stop offset="100%" stop-color="#9A6719"/>
+          </linearGradient>
+          <radialGradient id="ladooGrad" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#FFD048"/>
+            <stop offset="70%" stop-color="#EA8F15"/>
+            <stop offset="100%" stop-color="#B95D07"/>
+          </radialGradient>
+          <linearGradient id="katliGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFDF7"/>
+            <stop offset="100%" stop-color="#EADBC3"/>
+          </linearGradient>
+          <radialGradient id="jamunGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#873F1A"/>
+            <stop offset="65%" stop-color="#4A1A08"/>
+            <stop offset="100%" stop-color="#280B02"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Festive Background -->
+        <rect width="1200" height="440" fill="url(#bgGlow)"/>
+        <!-- Decorative Mandalas / Dots -->
+        <circle cx="150" cy="90" r="140" fill="none" stroke="#D49B38" stroke-opacity="0.18" stroke-width="3" stroke-dasharray="10 10"/>
+        <circle cx="1050" cy="350" r="160" fill="none" stroke="#D49B38" stroke-opacity="0.18" stroke-width="3" stroke-dasharray="10 10"/>
+
+        <!-- Marigold Garland Top -->
+        <g fill="#F4A11D" opacity="0.9">
+          <circle cx="90" cy="24" r="18"/><circle cx="135" cy="32" r="18"/><circle cx="180" cy="26" r="18"/>
+          <circle cx="1020" cy="26" r="18"/><circle cx="1065" cy="32" r="18"/><circle cx="1110" cy="24" r="18"/>
+        </g>
+
+        <!-- Big Golden Thali -->
+        <ellipse cx="600" cy="245" rx="340" ry="145" fill="url(#goldPlate)" stroke="#FFE8A3" stroke-width="4"/>
+        <ellipse cx="600" cy="245" rx="305" ry="120" fill="#721220" stroke="#F3C969" stroke-width="2"/>
+
+        <!-- Kaju Katli Diamonds (Left) -->
+        <g transform="translate(380,195)">
+          <polygon points="45,0 90,28 45,56 0,28" fill="url(#katliGrad)" stroke="#C8B69B" stroke-width="1.5"/>
+          <polygon points="95,12 140,40 95,68 50,40" fill="url(#katliGrad)" stroke="#C8B69B" stroke-width="1.5"/>
+          <polygon points="35,44 80,72 35,100 -10,72" fill="url(#katliGrad)" stroke="#C8B69B" stroke-width="1.5"/>
+          <!-- Silver Vark shine -->
+          <polygon points="45,8 78,28 45,48 12,28" fill="#FFFFFF" opacity="0.5"/>
+        </g>
+
+        <!-- Motichoor Ladoos (Center) -->
+        <g transform="translate(595,215)">
+          <circle cx="-36" cy="20" r="34" fill="url(#ladooGrad)"/>
+          <circle cx="36" cy="20" r="34" fill="url(#ladooGrad)"/>
+          <circle cx="0" cy="-22" r="35" fill="url(#ladooGrad)"/>
+          <!-- Pistachio Garnish -->
+          <ellipse cx="0" cy="-35" rx="7" ry="4" fill="#639A32"/>
+          <ellipse cx="-36" cy="6" rx="7" ry="4" fill="#639A32"/>
+          <ellipse cx="36" cy="6" rx="7" ry="4" fill="#639A32"/>
+        </g>
+
+        <!-- Gulab Jamun (Right) -->
+        <g transform="translate(760,220)">
+          <circle cx="-25" cy="18" r="28" fill="url(#jamunGrad)"/>
+          <circle cx="32" cy="22" r="28" fill="url(#jamunGrad)"/>
+          <circle cx="5" cy="-20" r="29" fill="url(#jamunGrad)"/>
+          <ellipse cx="-4" cy="-31" rx="8" ry="4" fill="#FFF3D6" opacity="0.25"/>
+        </g>
+
+        <!-- Glowing Diyas -->
+        <g transform="translate(175,320)">
+          <path d="M0,18 Q35,55 70,18 Z" fill="#C96428"/>
+          <ellipse cx="35" cy="18" rx="35" ry="9" fill="#E6883E"/>
+          <path d="M35,-18 Q48,2 35,15 Q22,2 35,-18 Z" fill="#FFD94A"/>
+        </g>
+        <g transform="translate(955,320)">
+          <path d="M0,18 Q35,55 70,18 Z" fill="#C96428"/>
+          <ellipse cx="35" cy="18" rx="35" ry="9" fill="#E6883E"/>
+          <path d="M35,-18 Q48,2 35,15 Q22,2 35,-18 Z" fill="#FFD94A"/>
+        </g>
+
+        <!-- Center Banner Text on Photo -->
+        <text x="600" y="68" text-anchor="middle" fill="#FFE6A7" font-family="Poppins, sans-serif" font-size="28" font-weight="700">
+          100% Pure Deshi Ghee Sweets | शुद्ध देसी घी की मिठाइयाँ
+        </text>
+      </svg>
+      <div class="hero-badge">✨ Fresh Daily • रोज़ाना ताज़ा तैयार</div>
+    </div>
+  </section>
+
+  <!-- 12 Mithaiyan Menu Section -->
+  <main class="container">
+    <div class="section-title">
+      <h2>Hamara Khaas Menu | हमारा खास मेन्यू</h2>
+      <p>Apni pasand ki mithai chunein aur seedha WhatsApp par order karein</p>
+      <div class="divider"></div>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+      <!-- Cards JavaScript se render hongi taaki saaf aur error-free rahein -->
+    </div>
+  </main>
+
+  <!-- Timings, Address aur Google Maps -->
+  <section class="info-section">
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-item">
+          <h3>🕒 Dukaan ki Timings | खुलने का समय</h3>
+          <p><strong>10:00 AM – 11:00 PM</strong> (Rozana Khuli Hai / हर दिन खुली)</p>
+        </div>
+
+        <div class="info-item">
+          <h3>📍 Address | पता</h3>
+          <p>
+            <strong>Khusiyon Waali Mithai</strong><br />
+            Shop No. 12, Main Market Road, Chandni Chowk,<br />
+            New Delhi – 110006<br />
+            दुकान नं. 12, मेन मार्केट रोड, चांदनी चौक, नई दिल्ली
+          </p>
+        </div>
+
+        <div class="info-item">
+          <h3>📞 Order & Contact | संपर्क नंबर</h3>
+          <p>
+            Call / WhatsApp: <a class="phone-link" href="tel:09988888888">09988888888</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <iframe
+          title="Khusiyon Waali Mithai Google Map"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Chandni%20Chowk%20New%20Delhi&t=&z=15&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+        <div class="map-link-bar">
+          <a href="https://maps.google.com/?q=Chandni+Chowk+New+Delhi" target="_blank" rel="noopener noreferrer">
+            📍 Google Maps par Raasta Dekhein / Open in Google Maps →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Khusiyon Waali Mithai (खुशियों वाली मिठाई) • Har Khushi Mein Saath
+  </footer>
+
+  <script>
+    const whatsappNumber = "919988888888"; // 09988888888 with India country code (+91)
+
+    const mithaiyan = [
+      {
+        en: "Kaju Katli",
+        hi: "काजू कतली",
+        price: 960,
+        desc: "Premium cashew & pure silver leaf | बढ़िया काजू और चांदी वर्क"
+      },
+      {
+        en: "Motichoor Ladoo",
+        hi: "मोतीचूर लड्डू",
+        price: 520,
+        desc: "Deshi ghee boondi with melon seeds | देसी घी और मगज के साथ"
+      },
+      {
+        en: "Deshi Ghee Gulab Jamun",
+        hi: "देसी घी गुलाब जामुन",
+        price: 480,
+        desc: "Soft khoya jamun in saffron syrup | नरम खोया और केसर चाशनी"
+      },
+      {
+        en: "Shahi Rasmalai",
+        hi: "शाही रसमलाई",
+        price: 600,
+        desc: "Rich kesar-pista malai milk | गाढ़े केसर-पिस्ता दूध में डूबी"
+      },
+      {
+        en: "Milk Cake (Kalakand)",
+        hi: "मिल्क केक / कलाकंद",
+        price: 580,
+        desc: "Slow-cooked caramelized milk | दानेदार शुद्ध दूध से बना"
+      },
+      {
+        en: "Besan Ladoo",
+        hi: "बेसन लड्डू",
+        price: 540,
+        desc: "Roasted gram flour & dry fruits | भुना बेसन और सूखे मेवे"
+      },
+      {
+        en: "Pista Barfi",
+        hi: "पिस्ता बर्फी",
+        price: 720,
+        desc: "Creamy khoya topped with pistachios | खोया और पिस्ता से सजी"
+      },
+      {
+        en: "Kesar Rasgulla",
+        hi: "केसर रसगुल्ला",
+        price: 440,
+        desc: "Spongy fresh chhena balls | ताज़ा छेना से बने स्पंजी रसगुल्ले"
+      },
+      {
+        en: "Soan Papdi",
+        hi: "सोन पापड़ी",
+        price: 420,
+        desc: "Crispy flaky cardamom sweet | इलायची के स्वाद वाली कुरकुरी"
+      },
+      {
+        en: "Kesar Jalebi",
+        hi: "केसर जलेबी",
+        price: 400,
+        desc: "Hot & crispy deshi ghee jalebi | गरमा-गरम देसी घी जलेबी"
+      },
+      {
+        en: "Dry Fruit Gujiya",
+        hi: "ड्राई फ्रूट गुझिया",
+        price: 680,
+        desc: "Stuffed with khoya, kaju & kishmish | खोया और मेवों से भरपूर"
+      },
+      {
+        en: "Shahi Balushahi",
+        hi: "शाही बालूशाही",
+        price: 460,
+        desc: "Flaky crust dipped in light syrup | खस्ता और रसीली बालूशाही"
+      }
+    ];
+
+    const menuGrid = document.getElementById("menu-grid");
+
+    mithaiyan.forEach((item) => {
+      const message = encodeURIComponent(
+        `Namaste Khusiyon Waali Mithai! Mujhe *${item.en} (${item.hi})* - ₹${item.price}/kg order karni hai.`
+      );
+      const waLink = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+      const card = document.createElement("div");
+      card.className = "mithai-card";
+      card.innerHTML = `
+        <div class="mithai-top">
+          <div class="mithai-names">
+            <h3>${item.en}</h3>
+            <div class="hindi-name">${item.hi}</div>
+            <p class="mithai-desc">${item.desc}</p>
+          </div>
+          <div class="price-tag">
+            ₹${item.price}
+            <span>per kg</span>
+          </div>
+        </div>
+        <a class="whatsapp-btn" href="${waLink}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 2.93C8.78 2.93 2.93 8.78 2.93 16c0 2.31.6 4.56 1.75 6.55L2.8 29.2l6.84-1.79A13.02 13.02 0 0 0 16 29.07c7.22 0 13.07-5.85 13.07-13.07S23.22 2.93 16 2.93zm0 23.79c-2.05 0-4.06-.55-5.82-1.6l-.42-.25-4.06 1.06 1.08-3.95-.27-.44A10.71 10.71 0 0 1 5.28 16c0-5.91 4.81-10.72 10.72-10.72S26.72 10.09 26.72 16 21.91 26.72 16 26.72zm5.88-8.03c-.32-.16-1.91-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.26-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.79-2.22-.19-.32-.02-.5.14-.66.15-.15.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.55-.73-.56h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.11-1.13 2.7s1.16 3.13 1.32 3.35c.16.22 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.24 1.48.21 2.04.13.62-.09 1.91-.78 2.18-1.54.27-.76.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38z"/>
+          </svg>
+          WhatsApp par order karo
+        </a>
+      `;
+      menuGrid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
